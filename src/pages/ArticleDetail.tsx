@@ -313,7 +313,7 @@ Kedua, **tunda reaksi**. Saat emosi memuncak, tunggu 10–15 menit sebelum meres
 
 Ketiga, **salurkan dengan cara sehat**: olahraga, menulis, berbicara dengan teman, atau menangis jika perlu. Emosi butuh jalan keluar—bukan penjara.
 
-Ingat: merasa tidak nyaman bukan berarti ada yang salah denganmu. Itu berarti kamu manusia—dan kamu sedang belajar mengelola kompleksitas hidup dengan lebih bijak. *Emosi bukan musuh. Mereka utusan dari jiwamu yang ingin didengar.*`
+Ingat: merasa tidak nyaman bukan berarti ada yang salah denganmu. Itu berarti kamu manusia—dan kamu sedang belajar mengelola kompleksitas hidup dengan lebih bijak. *Emosi bukan musuh. Mereka utusan dari  yang ingin didengar.*`
   },
   {
     id: 19,

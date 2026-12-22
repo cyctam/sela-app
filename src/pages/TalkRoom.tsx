@@ -46,7 +46,7 @@ const generateGlobalContext = (history: HistorySummary[]): string => {
       const dateString = dateObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
       const conversationSnippet = h.fullConversation
         .slice(-5)
-        .map((msg) => `[${msg.role === 'ai' ? 'Jiwamu' : 'Pengguna'}]: ${msg.text}`)
+        .map((msg) => `[${msg.role === 'ai' ? 'Asisten' : 'Pengguna'}]: ${msg.text}`)
         .join('\n');
 
       return `
@@ -110,7 +110,7 @@ Menjadi tempat mereka bisa bernafas, beristirahat, dan perlahan sembuh.
 
 const INITIAL_AI_MESSAGE: Message = {
   role: 'ai',
-  text: 'Hai! Aku Jiwamu. Aku di sini untuk mendengarkan curhatanmu. Ceritakan apa yang sedang kamu rasakan, aku siap mendengar tanpa menghakimi. 💙',
+  text: 'Hai! Aku di sini untuk mendengarkan curhatanmu. Ceritakan apa yang sedang kamu rasakan, aku siap mendengar tanpa menghakimi. 💙',
   timestamp: new Date(),
 };
 
@@ -249,7 +249,7 @@ function TalkRoom() {
 
   const summarizeMoodAndChat = useCallback(async (convToSummarize: Message[], id: string) => {
     const chatMessages = convToSummarize.filter(
-      (msg) => msg.role !== ('system' as any) && msg.text !== 'Jiwamu sedang mengetik...'
+      (msg) => msg.role !== ('system' as any) && msg.text !== 'sedang mengetik...'
     );
     if (chatMessages.length <= 2) return;
 
@@ -445,7 +445,7 @@ function TalkRoom() {
   };
 
   const typingMessage: Message | null = isLoading
-    ? { role: 'ai', text: 'Jiwamu sedang mengetik...', timestamp: new Date() }
+    ? { role: 'ai', text: 'sedang mengetik...', timestamp: new Date() }
     : null;
 
   const currentConversation = typingMessage ? [...conversation, typingMessage] : conversation;

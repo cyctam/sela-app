@@ -21,7 +21,7 @@ interface MessageBubbleProps {
 
 const MessageBubble = memo(({ message, formatTime }: MessageBubbleProps) => {
   const isUser = message.role === 'user';
-  const isTyping = message.text === 'Jiwamu sedang mengetik...';
+  const isTyping = message.text === 'sedang mengetik...';
 
   const typingBg = 'bg-gray-200 text-gray-500 dark:bg-gray-700 dark:text-gray-400';
   const aiBg = 'bg-white text-gray-800 dark:bg-gray-700 dark:text-gray-100';
@@ -139,7 +139,7 @@ function ChatWindow({ conversation, onSendMessage, isLoading }: ChatWindowProps)
             <Bot className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-semibold">Jiwamu - Teman Curhat AI</h3>
+            <h3 className="font-semibold">Teman Curhat AI</h3>
             <p className="text-xs text-white/80">Selalu siap mendengarkan tanpa menghakimi</p>
           </div>
         </div>
@@ -165,7 +165,7 @@ function ChatWindow({ conversation, onSendMessage, isLoading }: ChatWindowProps)
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={
-              isLoading ? 'Tunggu Jiwamu selesai membalas...' : 'Ketik pesan di sini...'
+              isLoading ? 'Tunggu selesai membalas...' : 'Ketik pesan di sini...'
             }
             disabled={isLoading}
             className={`flex-1 px-4 py-3 border-0 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm

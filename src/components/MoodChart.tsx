@@ -41,7 +41,6 @@ function MoodChart({ moodData, currentMonth, currentYear }: MoodChartProps) {
   const [selectedMonthYear, setSelectedMonthYear] = useState<string>(`${currentYear}-${currentMonth}`);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  // ---------------------
 
   const moodValues: { [key: string]: number } = {
     'very-happy': 5, 'happy': 4, 'neutral': 3, 'sad': 2, 'very-sad': 1,

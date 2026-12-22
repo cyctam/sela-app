@@ -253,7 +253,7 @@ function JournalMood() {
             viewport={{ once: true, amount: 0.8 }}
             className="text-lg text-gray-600 dark:text-gray-400 ml-[72px]"
           >
-            Curahkan isi hatimu, biarkan AI memahami dan membantu menenangkan jiwamu.
+            Curahkan isi hatimu, biarkan AI memahami dan membantu menenangkanmu
           </motion.p>
         </motion.div>
 
