@@ -1,0 +1,25 @@
+name: Sela CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Build container
+        run: docker build -t sela:ci .
+      - name: Check container health and SPA fallback
+        run: |
+          docker run -d --name sela-ci -p 8080:8080 sela:ci
+          trap 'docker rm -f sela-ci' EXIT
+          curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://localhost:8080/healthz
+          curl -fsS http://localhost:8080/tracker | grep -q '<div id="root">'
