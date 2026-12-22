@@ -2,8 +2,6 @@
 
 Sela adalah aplikasi web ruang refleksi dan pemantauan suasana hati (*mood tracking*) harian yang dikembangkan dari JagaJiwa. Halaman **Home** berfungsi sebagai *workspace check-in* harian (mood, energi, aktivitas) lengkap dengan rekap 7 hari terakhir. Format penyimpanan `moodData` dipertahankan dari versi asal, sementara data energi dan aktivitas disimpan terpisah di `localStorage`.
 
-> **Catatan:** Halaman lama (`MoodTracker`, `JournalMood`, `TalkRoom`, `Insight`) sudah diselaraskan secara visual dengan beranda, namun belum sepenuhnya dirombak dari sisi arsitektur fitur.
-
 ## Fitur Utama
 
 - **Home** — *Check-in* mood, energi, dan aktivitas harian serta ringkasan 7 hari terakhir.
