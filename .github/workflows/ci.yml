@@ -1,8 +1,10 @@
 name: Sela CI
+
 on:
   push:
     branches: [main, master]
   pull_request:
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -20,6 +22,6 @@ jobs:
       - name: Check container health and SPA fallback
         run: |
           docker run -d --name sela-ci -p 8080:8080 sela:ci
-          trap 'docker rm -f sela-ci' EXIT
-          curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://localhost:8080/healthz
-          curl -fsS http://localhost:8080/tracker | grep -q '<div id="root">'
+          trap 'docker logs sela-ci || true; docker rm -f sela-ci' EXIT
+          curl --retry 15 --retry-delay 1 --retry-connrefused --retry-all-errors -fsS http://localhost:8080/healthz
+          curl --retry 15 --retry-delay 1 --retry-connrefused --retry-all-errors -fsS http://localhost:8080/tracker | grep -q '<div id="root">'

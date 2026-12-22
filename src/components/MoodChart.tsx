@@ -176,7 +176,7 @@ function MoodChart({ moodData, currentMonth, currentYear }: MoodChartProps) {
     setAiSummary(null);
 
     const distributionText = Object.entries(distribution)
-      .filter(([mood, count]) => count > 0)
+      .filter(([, count]) => count > 0)
       .map(([mood, count]) => {
         const percentage = totalDays > 0 ? ((count / totalDays) * 100).toFixed(1) : 0;
         return `${moodLabels[mood]} (${count} hari, ${percentage}%)`;

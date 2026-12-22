@@ -130,13 +130,6 @@ const About: React.FC = () => {
     },
   ];
 
-  const statistics: StatItem[] = [
-    { number: "10K+", label: "Pengguna Aktif", icon: Users },
-    { number: "50K+", label: "Sesi Curhat", icon: Heart },
-    { number: "95%", label: "Kepuasan Pengguna", icon: Sparkles },
-    { number: "24/7", label: "Dukungan Tersedia", icon: Shield },
-  ];
-
   const jjFiturUnggulan: FeatureItem[] = [
     {
       icon: TrendingUp,

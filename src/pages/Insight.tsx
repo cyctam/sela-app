@@ -18,7 +18,6 @@ import { GoogleGenAI } from '@google/genai';
 import { motion, AnimatePresence } from 'framer-motion';
 import Swal from 'sweetalert2';
 import ReactMarkdown from 'react-markdown';
-import GradientText from '../components/GradientText';
 
 const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 const model = 'gemini-2.5-flash-lite';
@@ -571,7 +570,7 @@ const Insight = () => {
     lowMoodEntries.forEach((entry: any) => {
       const content = entry.content.toLowerCase();
       const cleanedContent = content.replace(/[^\w\s]/g, '');
-      const words = cleanedContent.split(/\s+/).filter((w) => w.length > 2);
+      const words = cleanedContent.split(/\s+/).filter((w: string) => w.length > 2);
 
       const hasStopWord = (phraseWords: string[]) => {
         return phraseWords.some((word) => stopWords.includes(word));
