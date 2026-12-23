@@ -5,7 +5,7 @@ import { GoogleGenAI } from '@google/genai';
 import Swal from 'sweetalert2';
 
 const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
-const model = 'gemini-2.5-flash-lite';
+const model = 'gemini-flash-lite-latest';
 
 interface GradientTextProps {
   children: React.ReactNode;
